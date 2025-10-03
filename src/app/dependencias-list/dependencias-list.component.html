@@ -1,0 +1,27 @@
+<input type="text" [(ngModel)]="nombreBusqueda" placeholder="Buscar por nombre">
+<button (click)="buscar()">Buscar</button>
+
+<table>
+  <tr>
+    <th>Nombre</th>
+    <th>Dirección</th>
+    <th>Teléfono</th>
+    <th>Activo</th>
+    <th>Acciones</th>
+  </tr>
+  <tr *ngFor="let dep of dependencias">
+    <td>{{dep.nombre}}</td>
+    <td>{{dep.direccion}}</td>
+    <td>{{dep.telefono}}</td>
+    <td>{{dep.activo}}</td>
+    <td>
+      <button [routerLink]="['/form', dep.id]">Editar</button>
+      <button (click)="eliminar(dep.id)">Eliminar</button>
+    </td>
+  </tr>
+</table>
+
+<button (click)="paginaAnterior()" [disabled]="page === 0">Anterior</button>
+<button (click)="paginaSiguiente()" [disabled]="page + 1 >= totalPages">Siguiente</button>
+
+<p>Página {{page + 1}} de {{totalPages}}</p>

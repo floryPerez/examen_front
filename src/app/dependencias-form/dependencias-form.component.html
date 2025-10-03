@@ -1,0 +1,26 @@
+<h2>{{ id ? 'Editar' : 'Agregar' }} Dependencia</h2>
+
+<form (ngSubmit)="guardar()">
+  <div>
+    <label for="nombre">Nombre:</label>
+    <input id="nombre" type="text" [(ngModel)]="dependencia.nombre" name="nombre" required>
+  </div>
+
+  <div>
+    <label for="direccion">Dirección:</label>
+    <input id="direccion" type="text" [(ngModel)]="dependencia.direccion" name="direccion" required>
+  </div>
+
+  <div>
+    <label for="telefono">Teléfono:</label>
+    <input id="telefono" type="text" [(ngModel)]="dependencia.telefono" name="telefono" required>
+  </div>
+
+  <div>
+    <label for="activo">Activo:</label>
+    <input id="activo" type="checkbox" [(ngModel)]="dependencia.activo" name="activo">
+  </div>
+
+  <button type="submit">{{ id ? 'Actualizar' : 'Guardar' }}</button>
+  <button type="button" (click)="router.navigate(['/'])">Cancelar</button>
+</form>
